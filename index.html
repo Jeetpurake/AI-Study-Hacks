@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A demo-based study platform for engineering students.">
+  <title>AI Study Hacks | Engineering Student Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav container">
+      <a class="brand" href="#">Study<span>Mate</span></a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#resources">Resources</a>
+        <a href="#notes">Study Notes</a>
+      </div>
+    </nav>
+    <div class="hero-content container">
+      <p class="eyebrow">YOUR SMART STUDY COMPANION</p>
+      <h1>Study smarter.<br><span>Build your future.</span></h1>
+      <p class="hero-copy">A simple learning dashboard with study tools, engineering resources, demo notes and revision support.</p>
+      <a class="primary-btn" href="#features">Explore the platform</a>
+      
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome section-card">
+      <div>
+        <p class="eyebrow dark">WELCOME, ENGINEER</p>
+        <h2>Your learning space</h2>
+        <p>Choose your branch, explore learning resources and plan your study time in one place.</p>
+      </div>
+      <div class="welcome-icon" aria-hidden="true">📚</div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">LEARN WITH A PLAN</p><h2>Study tools</h2></div>
+        <p>Small tools to make your study routine easier.</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card calculator">
+          <div class="tool-icon">⏱️</div>
+          <h3>Study time calculator</h3>
+          <p class="muted">Estimate the time saved using a shorter study workflow.</p>
+          <label for="videosPerWeek">Topics or videos per week</label>
+          <input id="videosPerWeek" type="number" min="0" value="5">
+          <div class="input-row">
+            <div><label for="normalTime">Hours normally</label><input id="normalTime" type="number" min="0" step="0.5" value="3"></div>
+            <div><label for="aiTime">Hours with tools</label><input id="aiTime" type="number" min="0" step="0.5" value="1"></div>
+          </div>
+          <button class="primary-btn full" id="calculateBtn">Calculate time saved</button>
+          <p class="result" id="timeSaved" aria-live="polite">Your result will appear here.</p>
+        </article>
+
+        <article class="tool-card planner">
+          <div class="tool-icon">🗓️</div>
+          <h3>Quick study planner</h3>
+          <p class="muted">Add a task to your personal study list.</p>
+          <label for="taskInput">Study task</label>
+          <input id="taskInput" type="text" placeholder="e.g. Revise C functions">
+          <label for="taskDuration">Duration</label>
+          <select id="taskDuration">
+            <option>15 minutes</option><option selected>30 minutes</option><option>45 minutes</option><option>1 hour</option><option>2 hours</option>
+          </select>
+          <button class="primary-btn full" id="addTaskBtn">Add study task</button>
+          <ul class="task-list" id="taskList"><li class="empty-task">Your tasks will appear here.</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-card" id="branches">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">PERSONALIZE LEARNING</p><h2>Choose your engineering branch</h2></div>
+        <p>Filter the resource cards by branch.</p>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter resources by branch">
+        <button class="filter-btn active" data-branch="all">All branches</button>
+        <button class="filter-btn" data-branch="CSE">Computer</button>
+        <button class="filter-btn" data-branch="ME">Mechanical</button>
+        <button class="filter-btn" data-branch="ECE">Electronics</button>
+        <button class="filter-btn" data-branch="CE">Civil</button>
+      </div>
+      <div class="resource-grid" id="resources">
+        <article class="resource-card" data-branch="CSE"><span>💻</span><h3>GeeksforGeeks</h3><p>Programming, data structures and computer science topics.</p><a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener">Visit resource ↗</a></article>
+        <article class="resource-card" data-branch="CSE"><span>⚡</span><h3>Gate Smashers</h3><p>Computer science video lessons and concept explanations.</p><a href="https://www.youtube.com/@GateSmashers" target="_blank" rel="noopener">Visit channel ↗</a></article>
+        <article class="resource-card" data-branch="ME"><span>🔧</span><h3>NPTEL</h3><p>Engineering courses and learning material.</p><a href="https://nptel.ac.in/" target="_blank" rel="noopener">Visit NPTEL ↗</a></article>
+        <article class="resource-card" data-branch="ME"><span>📐</span><h3>FreeCAD</h3><p>Open-source 3D modelling and CAD learning.</p><a href="https://www.freecad.org/" target="_blank" rel="noopener">Visit FreeCAD ↗</a></article>
+        <article class="resource-card" data-branch="ECE"><span>📡</span><h3>All About Circuits</h3><p>Electronics fundamentals and circuit tutorials.</p><a href="https://www.allaboutcircuits.com/" target="_blank" rel="noopener">Visit resource ↗</a></article>
+        <article class="resource-card" data-branch="CE"><span>🏗️</span><h3>Structville</h3><p>Structural engineering and civil engineering articles.</p><a href="https://structville.com/" target="_blank" rel="noopener">Visit resource ↗</a></article>
+      </div>
+      <p class="filter-status" id="filterStatus" aria-live="polite">Showing all resources.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow dark">DEMO LEARNING ASSISTANTS</p><h2>Explore study tools</h2></div><p>These are examples of AI tools; this project does not connect to AI services.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span>🤖</span><h3>ChatGPT</h3><p>Ask for simple explanations, examples and practice questions.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener">Open website ↗</a></article>
+        <article class="feature-card"><span>✨</span><h3>Gemini</h3><p>Explore explanations and brainstorm study ideas.</p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Open website ↗</a></article>
+        <article class="feature-card"><span>📝</span><h3>Notes practice</h3><p>Use the sample notes section below to understand a topic.</p><a href="#notes">Open sample notes ↓</a></article>
+      </div>
+    </section>
+
+    <section class="section section-card" id="notes">
+      <div class="section-heading"><div><p class="eyebrow dark">SAMPLE TOPIC</p><h2>Study notes: Functions in C</h2></div><span class="tag">Demo content</span></div>
+      <div class="notes-layout">
+        <div class="notes-copy">
+          <h3>What is a function?</h3>
+          <p>A function is a named block of code that performs a specific task. It helps divide a large program into smaller, reusable parts.</p>
+          <h3>Basic syntax</h3>
+          <pre><code>return_type function_name(parameters) {
+    // statements
+    return value;
+}</code></pre>
+          <h3>Main parts</h3>
+          <ul><li><b>Declaration:</b> tells the compiler about the function.</li><li><b>Call:</b> runs the function.</li><li><b>Definition:</b> contains the task performed by the function.</li></ul>
+          <h3>Example</h3>
+          <pre><code>#include &lt;stdio.h&gt;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main(void) {
+    printf("Sum = %d", add(10, 20));
+    return 0;
+}</code></pre>
+          <p class="output"><b>Output:</b> Sum = 30</p>
+        </div>
+        <aside class="revision-box"><h3>Quick revision</h3><p>Functions improve code reusability, readability, testing and maintenance.</p><button class="secondary-btn" id="revisionBtn">Show revision tip</button><p id="revisionTip" class="revision-tip" aria-live="polite"></p></aside>
+      </div>
+    </section>
+
+    <section class="cta">
+      <p class="eyebrow">KEEP LEARNING</p><h2>Small steps make big progress.</h2><p>Plan your next topic, practise regularly and revise what you learn.</p>
+      <a class="light-btn" href="#features">Back to study tools ↑</a>
+    </section>
+  </main>
+
+  <footer><p>StudyMate · AI Study Hacks for Engineering Students</p><small>Presented By Jeet Purakr (11162) Krishna Gaikwad (11151) Karan Shingare (11164).</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
